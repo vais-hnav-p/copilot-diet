@@ -1,0 +1,69 @@
+{
+  "name": "copilot-diet",
+  "displayName": "Copilot Diet",
+  "description": "One status-bar toggle (plus per-language policy) to silence noisy inline AI suggestions.",
+  "version": "0.1.0",
+  "publisher": "vais-hnav-p",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotDiet.toggle",
+        "title": "Copilot Diet: Toggle inline suggestions"
+      },
+      {
+        "command": "copilotDiet.enableLanguage",
+        "title": "Copilot Diet: Enable suggestions for current language"
+      },
+      {
+        "command": "copilotDiet.disableLanguage",
+        "title": "Copilot Diet: Disable suggestions for current language"
+      }
+    ],
+    "configuration": {
+      "title": "Copilot Diet",
+      "properties": {
+        "copilotDiet.excludedLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Languages where inline suggestions are suppressed (used in mode 'excluded' and as the base set for the enable/disable commands)."
+        },
+        "copilotDiet.mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "excluded",
+            "included"
+          ],
+          "default": "excluded",
+          "description": "'all' allows every language, 'excluded' allows all except excludedLanguages, 'included' allows only includedLanguages."
+        },
+        "copilotDiet.includedLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Languages that get suggestions when mode is 'included'."
+        },
+        "copilotDiet.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the status bar item."
+        }
+      }
+    }
+  },
+  "dependencies": {}
+}
